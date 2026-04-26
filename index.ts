@@ -23,12 +23,13 @@ export default definePluginEntry({
   register(api) {
     const host = bindHost(api);
     void validateRules(host);
+    const handler = createBeforeAgentReplyHandler(host);
     // Cast: the runtime returns an inert handled-marker; reply is never set,
     // so the structural difference between our local HookResult.reply (unknown)
     // and the SDK's ReplyPayload is safe to widen at this boundary.
     api.on(
       "before_agent_reply",
-      createBeforeAgentReplyHandler(host) as Parameters<typeof api.on<"before_agent_reply">>[1],
+      handler as Parameters<typeof api.on<"before_agent_reply">>[1],
     );
   },
 });
