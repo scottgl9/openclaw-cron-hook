@@ -2,11 +2,11 @@
 
 ## 0.9.3
 
-- Use unscoped package name `smartcron` for ClawHub (`openclaw plugins install clawhub:smartcron`).
+- Use unscoped package name `cronhook` for ClawHub (`openclaw plugins install clawhub:cronhook`).
 
 ## 0.9.2
 
-- Renamed package to `smartcron` for ClawHub publication (`openclaw plugins install clawhub:smartcron`).
+- Renamed package to `cronhook` for ClawHub publication (`openclaw plugins install clawhub:cronhook`).
 
 ## 0.9.1
 
@@ -22,7 +22,7 @@
 
 ## 0.1.0
 
-- Initial public scaffold of `smartcron` plugin.
+- Initial public scaffold of `cronhook` plugin.
 - `before_agent_reply` claiming hook for `cron` and `heartbeat` triggers.
 - Two modes:
   - `gate`: run a check script first; continue to the agent on exit `0`,

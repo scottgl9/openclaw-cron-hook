@@ -17,8 +17,8 @@ function bindHost(api: OpenClawPluginApi): HostBindings {
 export { createBeforeAgentReplyHandler };
 
 export default definePluginEntry({
-  id: "smartcron",
-  name: "Smartcron",
+  id: "cronhook",
+  name: "Cron Hook",
   description: "Gate scheduled OpenClaw runs or execute cron-driven tasks without waking the model.",
   register(api) {
     const host = bindHost(api);
