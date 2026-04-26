@@ -2,8 +2,10 @@
   "id": "cronhook",
   "name": "Cron Hook",
   "description": "Gate scheduled OpenClaw runs or execute cron-driven tasks without waking the model.",
-  "version": "0.9.3",
-  "skills": ["./skills"],
+  "version": "0.9.4",
+  "skills": [
+    "./skills"
+  ],
   "homepage": "https://github.com/scottgl9/openclaw-cron-hook",
   "repository": "https://github.com/scottgl9/openclaw-cron-hook",
   "configSchema": {
@@ -22,7 +24,10 @@
               "properties": {
                 "trigger": {
                   "type": "string",
-                  "enum": ["cron", "heartbeat"]
+                  "enum": [
+                    "cron",
+                    "heartbeat"
+                  ]
                 },
                 "agentId": {
                   "type": "string",
@@ -48,7 +53,10 @@
             },
             "mode": {
               "type": "string",
-              "enum": ["gate", "task"]
+              "enum": [
+                "gate",
+                "task"
+              ]
             },
             "file": {
               "type": "string",
@@ -88,7 +96,9 @@
               "type": "boolean"
             }
           },
-          "required": ["file"]
+          "required": [
+            "file"
+          ]
         }
       }
     }
