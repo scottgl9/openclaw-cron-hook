@@ -50,7 +50,7 @@ Working and test-covered. The current plugin supports:
 - rule validation at register time
 - structured logging
 - `~/` expansion and host path resolution
-- `jobId` matching support for newer OpenClaw builds
+- `jobId` matching support (requires OpenClaw >= 2026.4.27)
 
 ## At a glance
 
@@ -62,7 +62,7 @@ Working and test-covered. The current plugin supports:
 | Task mode | Yes |
 | Rule matching by `agentId` / `channelId` / `sessionKey` | Yes |
 | Rule matching by `runId` | Yes |
-| Rule matching by `jobId` | Yes, on newer OpenClaw builds |
+| Rule matching by `jobId` | Yes (requires OpenClaw >= 2026.4.27) |
 | Bundled skill | Yes |
 | Unit tests | Yes |
 
@@ -253,7 +253,7 @@ Supported match keys:
 
 Recommended matching strategy:
 
-- use **`jobId`** for stable native cron-job targeting once your OpenClaw install includes merged PR [#71827](https://github.com/openclaw/openclaw/pull/71827)
+- use **`jobId`** for stable native cron-job targeting (requires OpenClaw >= 2026.4.27)
 - use **`runId`** only when you intentionally want to target one execution instance or while waiting on that OpenClaw upgrade
 - use **`agentId`** or **`channelId`** when the workflow is broader than a single cron job
 - keep rules specific, because evaluation is **first-match-wins**
@@ -359,7 +359,4 @@ tail ~/.openclaw/logs/cron/cron.log
   (`openclaw/plugin-sdk/plugin-entry`).
 - Published packages ship `dist/index.js` and advertise it through
   `openclaw.runtimeExtensions` for cleaner install/runtime behavior.
-- `jobId` matching requires an OpenClaw version that includes merged PR
-  [#71827](https://github.com/openclaw/openclaw/pull/71827). Until you upgrade
-  to a build containing that change, keep using `runId`/other matchers in live
-  config.
+- `jobId` matching requires OpenClaw >= 2026.4.27.

@@ -21,7 +21,7 @@ Prefer native OpenClaw cron jobs as the scheduler and use Cron Hook only for the
 Recommended pattern:
 
 1. Keep the real OpenClaw cron job.
-2. Match the Cron Hook rule by `jobId` when targeting one exact cron workflow (once the OpenClaw instance has upgraded to a build that includes merged PR #71827).
+2. Match the Cron Hook rule by `jobId` when targeting one exact cron workflow (requires OpenClaw >= 2026.4.27).
 3. Use `mode: "gate"` when the downstream agent prompt should run only if real work exists.
 4. Use `mode: "task"` only when the script itself is the whole job and no agent/model wake is needed.
 5. If the gate script performs an expensive fetch that the downstream agent also needs, write a handoff artifact (for example in `/tmp`) so the prompt can reuse it instead of repeating the fetch.
@@ -58,7 +58,7 @@ Supported match keys:
 - `runId`
 - `jobId`
 
-Prefer `jobId` for native cron workflows because it pins the rule to one exact scheduled job, even when several jobs target the same agent. Use `runId` only when you intentionally want to target one execution instance or until your OpenClaw instance has upgraded to a build that includes merged PR #71827.
+Prefer `jobId` for native cron workflows because it pins the rule to one exact scheduled job, even when several jobs target the same agent. Use `runId` only when you intentionally want to target one execution instance. `jobId` matching requires OpenClaw >= 2026.4.27.
 
 ## Configuration guidance
 

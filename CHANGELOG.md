@@ -15,7 +15,7 @@
 
 ## 0.9.0
 
-- Added `jobId` matcher support for cron-targeted rules, aligned with merged OpenClaw PR #71827.
+- Added `jobId` matcher support for cron-targeted rules (requires OpenClaw >= 2026.4.27).
 - Updated docs to recommend `jobId` for stable cron job targeting while noting that live use must wait for an OpenClaw version containing that change.
 - Polished README and publication metadata for ClawHub/npm-style distribution.
 - Added author, repository, homepage, bugs, and publish file metadata.
